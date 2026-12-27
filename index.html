@@ -8,13 +8,13 @@
   :root {
     --bg-deep: #050811;
     --bg-mid: #0a1020;
-    --glass: rgba(12, 18, 34, 0.72);
-    --glass-border: rgba(168, 198, 255, 0.16);
+    --glass: rgba(12, 19, 36, 0.78);
+    --glass-border: rgba(168, 198, 255, 0.18);
     --gold: #f0c97a;
     --gold-soft: rgba(240, 201, 122, 0.25);
     --cyan: #67e8f9;
     --text-main: #eef3ff;
-    --text-dim: rgba(210, 224, 255, 0.66);
+    --text-dim: rgba(210, 224, 255, 0.68);
   }
   * {
     box-sizing: border-box;
@@ -28,13 +28,30 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #03050b;
+    background:
+      radial-gradient(circle at 22% 28%, rgba(44, 82, 168, 0.24) 0%, transparent 48%),
+      radial-gradient(circle at 78% 72%, rgba(126, 62, 168, 0.20) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, #0b1326 0%, #050914 68%, #03050c 100%);
     color: var(--text-main);
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+  /* Subtle atmospheric reticle backdrop on desktop widescreen */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(148, 180, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 180, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at 50% 50%, transparent 22%, rgba(0,0,0,0.85) 85%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 22%, rgba(0,0,0,0.85) 85%);
+  }
+
   #stage-shell {
     position: relative;
     width: min(100vw, calc(100vh * 9 / 16));
@@ -42,15 +59,27 @@
     aspect-ratio: 9 / 16;
     background: radial-gradient(circle at 50% 38%, #0e1730 0%, #070b17 58%, #040710 100%);
     overflow: hidden;
-    box-shadow: 0 24px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(150, 180, 255, 0.12);
+    box-shadow:
+      0 28px 100px rgba(0, 0, 0, 0.82),
+      0 0 80px rgba(80, 140, 255, 0.10),
+      0 0 0 1px rgba(168, 200, 255, 0.18);
   }
+  @media (min-width: 640px) and (min-aspect-ratio: 3/4) {
+    #stage-shell {
+      height: min(94vh, calc(100vw * 16 / 9));
+      width: calc(min(94vh, calc(100vw * 16 / 9)) * 9 / 16);
+      border-radius: 26px;
+    }
+  }
+
   canvas#optics-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     display: block;
-    touch-action: none;
+    touch-action: manipulation;
+    cursor: pointer;
   }
 
   /* Cover Overlay */
@@ -61,9 +90,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 9% 7% 11%;
-    background: linear-gradient(180deg, rgba(5, 8, 17, 0.72) 0%, rgba(5, 8, 17, 0.12) 38%, rgba(5, 8, 17, 0.25) 68%, rgba(5, 8, 17, 0.90) 100%);
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    padding: 9% 7% 10%;
+    background: linear-gradient(180deg, rgba(5, 8, 17, 0.74) 0%, rgba(5, 8, 17, 0.12) 38%, rgba(5, 8, 17, 0.24) 68%, rgba(5, 8, 17, 0.92) 100%);
+    transition: opacity 0.42s ease, transform 0.42s ease;
   }
   #cover-screen.hidden {
     opacity: 0;
@@ -82,8 +111,8 @@
     gap: 6px;
     padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(15, 24, 46, 0.72);
-    border: 1px solid rgba(240, 201, 122, 0.36);
+    background: rgba(15, 24, 46, 0.76);
+    border: 1px solid rgba(240, 201, 122, 0.38);
     color: var(--gold);
     font-size: 11px;
     letter-spacing: 0.08em;
@@ -106,21 +135,20 @@
     background: linear-gradient(110deg, #ffffff 15%, #dbeafe 55%, #f5d08a 95%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 6px 28px rgba(103, 232, 249, 0.15);
   }
   .cover-en {
     font-family: "SF Mono", "Menlo", monospace;
     font-size: 11px;
     letter-spacing: 0.28em;
-    color: rgba(186, 212, 255, 0.62);
+    color: rgba(186, 212, 255, 0.64);
     text-transform: uppercase;
   }
   .cover-desc {
     margin: 6px 0 0;
     font-size: 13.5px;
     line-height: 1.65;
-    color: rgba(226, 236, 255, 0.78);
-    max-width: 90%;
+    color: rgba(226, 236, 255, 0.80);
+    max-width: 92%;
   }
   .cover-bottom {
     display: flex;
@@ -135,7 +163,7 @@
     gap: 8px;
   }
   .spec-card {
-    background: rgba(12, 19, 36, 0.68);
+    background: rgba(12, 19, 36, 0.72);
     border: 1px solid rgba(160, 194, 255, 0.16);
     border-radius: 12px;
     padding: 9px 8px;
@@ -166,14 +194,15 @@
     background: linear-gradient(125deg, #f6d78e 0%, #7dd3fc 52%, #c4b5fd 100%);
     box-shadow: 0 10px 30px rgba(125, 211, 252, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     cursor: pointer;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.15s ease;
+    touch-action: manipulation;
   }
   .start-btn:active {
     transform: scale(0.98);
   }
   .cover-foot {
     font-size: 11px;
-    color: rgba(190, 210, 245, 0.52);
+    color: rgba(190, 210, 245, 0.56);
     letter-spacing: 0.05em;
   }
 
@@ -186,7 +215,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 20px 16px 18px;
+    padding: 20px 16px 20px;
     opacity: 0;
     transition: opacity 0.35s ease;
   }
@@ -226,6 +255,7 @@
     cursor: pointer;
     transition: all 0.2s ease;
     white-space: nowrap;
+    touch-action: manipulation;
   }
   .lvl-tab.active {
     background: linear-gradient(135deg, rgba(240, 201, 122, 0.24), rgba(103, 232, 249, 0.20));
@@ -255,31 +285,29 @@
     cursor: pointer;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    touch-action: manipulation;
   }
   .mission-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 9px 12px;
-    border-radius: 12px;
-    background: rgba(9, 15, 30, 0.66);
-    border: 1px solid rgba(168, 198, 255, 0.14);
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: rgba(9, 15, 30, 0.70);
+    border: 1px solid rgba(168, 198, 255, 0.15);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
   .mission-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
   .mission-title {
     font-size: 13px;
     font-weight: 600;
     color: #f8fafc;
-    display: flex;
-    align-items: center;
-    gap: 6px;
   }
   .mission-sub {
     font-size: 11px;
@@ -290,9 +318,9 @@
     font-size: 10.5px;
     color: var(--gold);
     background: rgba(240, 201, 122, 0.10);
-    border: 1px solid rgba(240, 201, 122, 0.28);
-    padding: 4px 8px;
-    border-radius: 8px;
+    border: 1px solid rgba(240, 201, 122, 0.30);
+    padding: 5px 9px;
+    border-radius: 9px;
     white-space: nowrap;
   }
 
@@ -305,8 +333,8 @@
     z-index: 22;
     padding: 13px 15px;
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(14, 26, 48, 0.90), rgba(18, 34, 54, 0.88));
-    border: 1px solid rgba(94, 234, 212, 0.45);
+    background: linear-gradient(135deg, rgba(14, 26, 48, 0.92), rgba(18, 34, 54, 0.90));
+    border: 1px solid rgba(94, 234, 212, 0.48);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(94, 234, 212, 0.16);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -336,67 +364,74 @@
   }
   .vic-sub {
     font-size: 11.5px;
-    color: rgba(226, 240, 255, 0.82);
+    color: rgba(226, 240, 255, 0.84);
   }
   .vic-next-btn {
     border: none;
     border-radius: 10px;
-    padding: 8px 14px;
+    padding: 9px 14px;
     font-size: 12.5px;
     font-weight: 600;
     color: #06121d;
     background: linear-gradient(135deg, #5eead4, #7dd3fc);
     cursor: pointer;
     white-space: nowrap;
+    touch-action: manipulation;
   }
 
-  /* Bottom Control Dock */
+  /* Bottom Pure-Tap Control Dock (Spacious & Uncluttered) */
   .hud-bottom {
     pointer-events: auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
   .sandbox-bar {
     display: none;
-    gap: 6px;
+    gap: 8px;
     justify-content: center;
-    flex-wrap: wrap;
   }
   .sandbox-bar.show {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
   }
   .tool-chip {
     border: 1px solid rgba(168, 198, 255, 0.22);
     background: var(--glass);
     color: var(--text-main);
     font-size: 11.5px;
-    padding: 7px 11px;
-    border-radius: 10px;
+    font-weight: 500;
+    padding: 9px 6px;
+    border-radius: 11px;
     cursor: pointer;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    touch-action: manipulation;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .tool-chip:active {
+    transform: scale(0.96);
   }
   .tool-chip.danger {
     color: #fda4af;
-    border-color: rgba(253, 164, 175, 0.25);
+    border-color: rgba(253, 164, 175, 0.28);
   }
   .control-panel {
     background: var(--glass);
     border: 1px solid var(--glass-border);
-    border-radius: 15px;
-    padding: 10px 13px;
+    border-radius: 16px;
+    padding: 12px 14px 13px;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 10px;
   }
   .ctrl-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .ctrl-name {
     color: #f8fafc;
@@ -405,56 +440,52 @@
   .ctrl-angle {
     font-family: "SF Mono", "Menlo", monospace;
     color: var(--gold);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .preset-btn {
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid rgba(168, 198, 255, 0.20);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(226, 236, 255, 0.88);
+    font-family: "SF Mono", "Menlo", monospace;
     font-size: 12px;
-  }
-  .slider-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .nudge-btn {
-    width: 28px;
-    height: 26px;
-    border-radius: 8px;
-    border: 1px solid rgba(168, 198, 255, 0.2);
-    background: rgba(255, 255, 255, 0.06);
-    color: #e2e8f0;
-    font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.18s ease;
   }
-  input[type="range"]#angle-slider {
-    flex: 1;
-    appearance: none;
-    -webkit-appearance: none;
-    height: 4px;
-    border-radius: 99px;
-    background: linear-gradient(90deg, rgba(125,211,252,0.35), rgba(240,201,122,0.7), rgba(196,181,253,0.35));
-    outline: none;
+  .preset-btn:active {
+    transform: scale(0.95);
   }
-  input[type="range"]#angle-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #fff;
-    border: 2px solid var(--gold);
-    box-shadow: 0 0 12px rgba(240, 201, 122, 0.65);
-    cursor: pointer;
+  .preset-btn.active {
+    background: linear-gradient(135deg, rgba(240, 201, 122, 0.28), rgba(103, 232, 249, 0.22));
+    border-color: rgba(240, 201, 122, 0.72);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 0 14px rgba(240, 201, 122, 0.22);
   }
   .law-pill {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: rgba(10, 17, 34, 0.78);
-    border: 1px solid rgba(103, 232, 249, 0.22);
-    font-size: 11px;
-    color: rgba(215, 236, 255, 0.88);
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: rgba(10, 17, 34, 0.80);
+    border: 1px solid rgba(103, 232, 249, 0.24);
+    font-size: 11.5px;
+    color: rgba(215, 236, 255, 0.90);
     cursor: pointer;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    touch-action: manipulation;
   }
   .law-pill-formula {
     font-family: "SF Mono", "Menlo", monospace;
@@ -462,7 +493,7 @@
   }
   .law-pill-more {
     color: var(--gold);
-    font-size: 10.5px;
+    font-size: 11px;
     white-space: nowrap;
   }
 
@@ -494,7 +525,7 @@
     padding: 18px 18px 16px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     transform: translateY(16px);
-    transition: transform 0.28s ease;
+    transition: transform 0.24s ease;
   }
   #science-modal.open .science-card {
     transform: translateY(0);
@@ -535,12 +566,13 @@
     width: 100%;
     border: none;
     border-radius: 12px;
-    padding: 10px;
+    padding: 11px;
     font-size: 13px;
     font-weight: 600;
     color: #07101f;
     background: linear-gradient(135deg, #f0c97a, #7dd3fc);
     cursor: pointer;
+    touch-action: manipulation;
   }
 </style>
 </head>
@@ -554,7 +586,7 @@
       <div class="badge-pill"><span class="badge-dot"></span>实时物理光学引擎 · 竖屏互动科普</div>
       <h1 class="cover-title">棱镜光语</h1>
       <div class="cover-en">PRISM OPTICS · INTERACTIVE LAB</div>
-      <p class="cover-desc">指尖拨动平面镜与冕牌玻璃三棱镜，在暗夜光学实验台上亲手折射出七色光谱，解密光的反射、色散与共振之美。</p>
+      <p class="cover-desc">轻点切换平面镜与冕牌玻璃三棱镜角度，在暗夜光学实验台上亲手折射出七色光谱，解密光的反射、色散与共振之美。</p>
     </div>
     <div class="cover-bottom">
       <div class="cover-specs">
@@ -567,12 +599,12 @@
           <div class="spec-lbl">实时射线追踪</div>
         </div>
         <div class="spec-card">
-          <div class="spec-val">3 关+工坊</div>
-          <div class="spec-lbl">解谜与自由创作</div>
+          <div class="spec-val">纯单击</div>
+          <div class="spec-lbl">竖屏即点即玩</div>
         </div>
       </div>
       <button class="start-btn" id="btn-start">开始光学探索</button>
-      <div class="cover-foot">单指拖拽元件 · 旋转刻度环调角 · 边玩边懂物理光学</div>
+      <div class="cover-foot">轻点刻度环或角度档位 · 实时折射光谱 · 边玩边懂光学</div>
     </div>
   </div>
 
@@ -594,7 +626,7 @@
       <div class="mission-bar">
         <div class="mission-text">
           <div class="mission-title" id="mission-title">第 1 关 · 镜面折光</div>
-          <div class="mission-sub" id="mission-sub">旋转或拖动平面镜，引导白光绕过光阑点亮共振晶石</div>
+          <div class="mission-sub" id="mission-sub">轻点刻度环或下方角度档位，引导白光绕过光阑点亮晶石</div>
         </div>
         <div class="telemetry-chip" id="telemetry-chip">0 / 1 共振</div>
       </div>
@@ -609,14 +641,10 @@
       </div>
       <div class="control-panel" id="control-panel">
         <div class="ctrl-head">
-          <span class="ctrl-name" id="ctrl-name">已选中：平面反射镜</span>
-          <span class="ctrl-angle" id="ctrl-angle">θ = 52.0°</span>
+          <span class="ctrl-name" id="ctrl-name">已选中：黄铜平面镜</span>
+          <span class="ctrl-angle" id="ctrl-angle">θ = 46.0°</span>
         </div>
-        <div class="slider-row">
-          <button class="nudge-btn" id="btn-minus">−</button>
-          <input type="range" id="angle-slider" min="-180" max="180" step="0.5" value="52" />
-          <button class="nudge-btn" id="btn-plus">+</button>
-        </div>
+        <div class="preset-row" id="preset-row"></div>
       </div>
       <div class="law-pill" id="law-pill">
         <div>
@@ -653,20 +681,19 @@
 (() => {
   'use strict';
 
-  // Virtual coordinate space (exact 9:16 mobile portrait)
   const VW = 540;
   const VH = 960;
   const DEG = Math.PI / 180;
 
-  // 7-band physical Cauchy dispersion table (Crown/Flint glass artistic-accurate range)
+  // 7-band physical Cauchy dispersion table
   const BANDS = [
-    { id: 'red',    nm: 650, n: 1.46, hex: '#ff3b5c', rgb: [255, 59, 92],   label: '红光 650nm' },
-    { id: 'orange', nm: 605, n: 1.50, hex: '#ff8a2b', rgb: [255, 138, 43],  label: '橙光 605nm' },
-    { id: 'yellow', nm: 575, n: 1.54, hex: '#ffe14d', rgb: [255, 225, 77],  label: '黄光 575nm' },
-    { id: 'green',  nm: 532, n: 1.58, hex: '#34f596', rgb: [52, 245, 150],  label: '绿光 532nm' },
-    { id: 'cyan',   nm: 490, n: 1.62, hex: '#38e8ff', rgb: [56, 232, 255],  label: '青光 490nm' },
-    { id: 'blue',   nm: 455, n: 1.66, hex: '#4f7bff', rgb: [79, 123, 255],  label: '蓝光 455nm' },
-    { id: 'violet', nm: 420, n: 1.71, hex: '#b366ff', rgb: [179, 102, 255], label: '紫光 420nm' },
+    { id: 'red',    nm: 650, n: 1.46, hex: '#ff3b5c', rgb: [255, 59, 92] },
+    { id: 'orange', nm: 605, n: 1.50, hex: '#ff8a2b', rgb: [255, 138, 43] },
+    { id: 'yellow', nm: 575, n: 1.54, hex: '#ffe14d', rgb: [255, 225, 77] },
+    { id: 'green',  nm: 532, n: 1.58, hex: '#34f596', rgb: [52, 245, 150] },
+    { id: 'cyan',   nm: 490, n: 1.62, hex: '#38e8ff', rgb: [56, 232, 255] },
+    { id: 'blue',   nm: 455, n: 1.66, hex: '#4f7bff', rgb: [79, 123, 255] },
+    { id: 'violet', nm: 420, n: 1.71, hex: '#b366ff', rgb: [179, 102, 255] },
   ];
   const BAND_MAP = Object.fromEntries(BANDS.map(b => [b.id, b]));
 
@@ -677,12 +704,24 @@
     blue:  { color: '#5b8cff', glow: '#3b82f6', accept: ['blue', 'cyan', 'violet'], label: '455nm 蓝' },
   };
 
-  // Level Definitions (all mathematically verified via exact raytracer)
+  // Curated non-overlapping spawn anchors for Free Optics Lab
+  const SANDBOX_SLOTS = [
+    { x: 315, y: 235 },
+    { x: 145, y: 475 },
+    { x: 345, y: 525 },
+    { x: 135, y: 655 },
+    { x: 318, y: 385 },
+    { x: 430, y: 270 },
+    { x: 265, y: 685 },
+    { x: 155, y: 225 },
+  ];
+
+  // Level definitions with pure single-tap angle presets & magnetic resonance snap
   const LEVELS = [
     {
       id: 0,
       name: '第 1 关 · 镜面折光',
-      sub: '旋转平面镜，引导白光绕过光阑点亮共振晶石',
+      sub: '轻点刻度环或角度档位，引导白光绕过光阑点亮晶石',
       lawShortName: '反射定律',
       lawShortFormula: 'θᵢ = θᵣ',
       sciTag: '几何光学 · 01',
@@ -692,28 +731,38 @@
       vicSub: '精准满足反射定律 θᵢ = θᵣ，光路绕障直达晶石',
       emitter: { x: 112, y: 248, angle: 18 },
       objects: [
-        { id: 'm1', type: 'mirror', name: '黄铜平面镜', x: 405, y: 344, len: 138, angle: 46, movable: true, rotatable: true },
-        { id: 'b1', type: 'blocker', name: '吸收光阑', a: { x: 88, y: 428 }, b: { x: 268, y: 428 }, movable: false },
+        {
+          id: 'm1', type: 'mirror', name: '黄铜平面镜',
+          x: 405, y: 344, len: 138, angle: 46,
+          rotatable: true, snapAngles: [75.6],
+          presets: [30, 52, 75.6, 98, 122]
+        },
+        { id: 'b1', type: 'blocker', name: '吸收光阑', a: { x: 88, y: 428 }, b: { x: 268, y: 428 }, rotatable: false },
       ],
       receivers: [
-        { id: 'r1', x: 145, y: 620, r: 28, band: 'white' },
+        { id: 'r1', x: 145, y: 620, r: 28, band: 'white', labelPos: 'bottom' },
       ],
       initialSelected: 'm1',
     },
     {
       id: 1,
       name: '第 2 关 · 牛顿分光',
-      sub: '转动冕牌玻璃三棱镜，令红光与蓝光同时点亮双晶石',
+      sub: '轻点刻度环或角度档位，让红光与蓝光同时点亮双晶石',
       lawShortName: '斯涅尔色散',
       lawShortFormula: 'n₁sinθ₁ = n₂sinθ₂',
       sciTag: '物理光学 · 02',
       sciTitle: '三棱镜色散与斯涅尔定律',
       sciFormula: 'n(λ) = A + B/λ² ｜ 红光 n=1.46 < 紫光 n=1.71',
-      sciBody: '白光并非单一颜色，而是由不同波长的单色光复合而成。玻璃对短波长蓝紫光的折射率高于长波长红光，因此光线穿过三棱镜两次折射后，蓝紫光偏折更大、红光偏折更小，在空间中自然展开为连续彩虹光谱——这正是1666年牛顿色散实验与自然界彩虹的核心原理。',
+      sciBody: '白光并非单一颜色，而是由不同波长的单色光复合而成。玻璃对短波长蓝紫光的折射率高于长波长红光，因此光线穿过三棱镜两次折射后，蓝紫光偏折更大、红光偏折更小，在空间中自然展开为连续彩虹光谱——这正是 1666 年牛顿色散实验与彩虹的核心原理。',
       vicSub: '白光色散为七色光谱，650nm 红光与 455nm 蓝光双共振！',
       emitter: { x: 86, y: 410, angle: -10 },
       objects: [
-        { id: 'p1', type: 'prism', name: '冕牌玻璃三棱镜', x: 240, y: 400, r: 72, angle: -18, movable: true, rotatable: true },
+        {
+          id: 'p1', type: 'prism', name: '冕牌玻璃三棱镜',
+          x: 240, y: 400, r: 72, angle: -18,
+          rotatable: true, snapAngles: [6.0],
+          presets: [-24, -10, 6, 20, 36]
+        },
       ],
       receivers: [
         { id: 'r1', x: 440, y: 469, r: 27, band: 'red', labelPos: 'top' },
@@ -724,19 +773,29 @@
     {
       id: 2,
       name: '第 3 关 · 虹光协奏',
-      sub: '协同调整三棱镜与平面镜，让三色光谱折射回旋并齐鸣',
+      sub: '轻点切换元件与角度，让三色光谱折射回旋并齐鸣',
       lawShortName: '复合光路',
       lawShortFormula: '色散分光 + 二次镜面反射',
       sciTag: '光学工程 · 03',
       sciTitle: '色散分光与折叠光路系统',
       sciFormula: 'Δδ = δ(λ_blue) − δ(λ_red) ｜ 多元件级联',
-      sciBody: '现代光谱仪与空间望远镜（如韦伯望远镜的近红外光谱仪）都会将色散元件与精密反射镜级联：先通过棱镜或光栅按波长分离不同频率的光，再借助镜面将特定波段精确导向独立探测器，实现极高灵敏度的光谱解析。',
+      sciBody: '现代光谱仪与空间望远镜会将色散元件与精密反射镜级联：先通过棱镜或光栅按波长分离不同频率的光，再借助镜面将特定波段精确导向独立探测器，实现高灵敏度的光谱解析。',
       vicSub: '三色光谱跨越光阑完美级联，三晶石同步满能共振！',
       emitter: { x: 76, y: 310, angle: -12 },
       objects: [
-        { id: 'p1', type: 'prism', name: '冕牌玻璃三棱镜', x: 215, y: 295, r: 66, angle: 9, movable: true, rotatable: true },
-        { id: 'm1', type: 'mirror', name: '折光平面镜', x: 454, y: 477, len: 122, angle: 74, movable: true, rotatable: true },
-        { id: 'b1', type: 'blocker', name: '吸收光阑', a: { x: 96, y: 454 }, b: { x: 272, y: 454 }, movable: false },
+        {
+          id: 'p1', type: 'prism', name: '冕牌玻璃三棱镜',
+          x: 215, y: 295, r: 66, angle: 9,
+          rotatable: true, snapAngles: [9.0],
+          presets: [-12, 0, 9, 20, 34]
+        },
+        {
+          id: 'm1', type: 'mirror', name: '折光平面镜',
+          x: 454, y: 477, len: 122, angle: 72,
+          rotatable: true, snapAngles: [95.1],
+          presets: [64, 78, 95.1, 112, 128]
+        },
+        { id: 'b1', type: 'blocker', name: '吸收光阑', a: { x: 96, y: 454 }, b: { x: 272, y: 454 }, rotatable: false },
       ],
       receivers: [
         { id: 'r1', x: 444, y: 375, r: 26, band: 'red', labelPos: 'top' },
@@ -748,30 +807,30 @@
     {
       id: 3,
       name: '自由光艺工坊',
-      sub: '自由摆放三棱镜、平面镜与光阑，创作专属光影光谱',
+      sub: '轻点刻度环调角，轻点实验台空位即可移动选中元件',
       lawShortName: '全反射与色散',
       lawShortFormula: 'sinθ_c = 1 / n(λ)',
       sciTag: '自由实验 · 04',
       sciTitle: '全内反射与光学艺术实验室',
       sciFormula: '当 θᵢ > arcsin(1/n) 时，光线在玻璃内部发生全反射',
-      sciBody: '当光线从玻璃射向空气且入射角超过临界角时，光线不再透出而是100%在内部反射——这就是光纤通信高速传输与钻石璀璨火彩的秘密。试着大幅旋转工坊中的三棱镜，观察紫光率先发生全内反射的奇妙瞬间！',
+      sciBody: '当光线从玻璃射向空气且入射角超过临界角时，光线不再透出而是 100% 在内部反射——这就是光纤通信高速传输与钻石璀璨火彩的秘密。在工坊中自由增删元件并切换角度，即可观察紫光率先全反射的奇妙瞬间！',
       vicSub: '',
       isSandbox: true,
       emitter: { x: 78, y: 345, angle: -11 },
       objects: [
-        { id: 'p1', type: 'prism', name: '主三棱镜', x: 212, y: 332, r: 66, angle: 8, movable: true, rotatable: true },
-        { id: 'm1', type: 'mirror', name: '右翼平面镜', x: 448, y: 455, len: 132, angle: 97, movable: true, rotatable: true },
-        { id: 'p2', type: 'prism', name: '二次色散棱镜', x: 218, y: 588, r: 58, angle: 34, movable: true, rotatable: true },
-        { id: 'm2', type: 'mirror', name: '底侧反射镜', x: 410, y: 678, len: 112, angle: -28, movable: true, rotatable: true },
+        { id: 'p1', type: 'prism', name: '主三棱镜', x: 212, y: 332, r: 66, angle: 8, rotatable: true, presets: [-24, -6, 8, 28, 52] },
+        { id: 'm1', type: 'mirror', name: '右翼平面镜', x: 448, y: 455, len: 132, angle: 97, rotatable: true, presets: [60, 80, 97, 115, 135] },
+        { id: 'p2', type: 'prism', name: '二次色散棱镜', x: 218, y: 588, r: 58, angle: 34, rotatable: true, presets: [-20, 10, 34, 65, 95] },
+        { id: 'm2', type: 'mirror', name: '底侧反射镜', x: 410, y: 678, len: 112, angle: -28, rotatable: true, presets: [-55, -28, 0, 28, 55] },
       ],
       receivers: [],
       initialSelected: 'p1',
     }
   ];
 
-  // State
+  // Runtime State
   const state = {
-    mode: 'cover', // 'cover' | 'play'
+    mode: 'cover',
     levelIdx: 0,
     emitter: null,
     objects: [],
@@ -784,14 +843,13 @@
     audioEnabled: true,
     time: 0,
     demoLockedClock: false,
-    demoCursor: null, // { x, y, pressed, alpha }
+    demoCursor: null,
     particles: [],
     dust: [],
     ripples: [],
     nextObjUid: 100,
   };
 
-  // Seed deterministic ambient dust motes
   function seedDust() {
     state.dust = [];
     let seed = 1337;
@@ -809,7 +867,7 @@
   }
   seedDust();
 
-  // Procedural Web Audio (crystalline chimes + brass clicks)
+  // Procedural Web Audio
   let audioCtx = null;
   function ensureAudio() {
     if (!state.audioEnabled) return null;
@@ -819,7 +877,7 @@
       return audioCtx;
     } catch { return null; }
   }
-  function playChime(freq = 587.33, dur = 0.45, vol = 0.08) {
+  function playChime(freq = 587.33, dur = 0.42, vol = 0.075) {
     const ctx = ensureAudio();
     if (!ctx) return;
     const now = ctx.currentTime;
@@ -846,28 +904,44 @@
       setTimeout(() => playChime(f, 0.85, 0.075), idx * 90);
     });
   }
-  let lastTickAt = 0;
-  function playTick() {
-    const now = performance.now();
-    if (now - lastTickAt < 45) return;
-    lastTickAt = now;
+  function playTapClick(freq = 920) {
     const ctx = ensureAudio();
     if (!ctx) return;
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(1180, t);
-    osc.frequency.exponentialRampToValueAtTime(640, t + 0.018);
-    g.gain.setValueAtTime(0.025, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.58, t + 0.032);
+    g.gain.setValueAtTime(0.04, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.036);
     osc.connect(g);
     g.connect(ctx.destination);
     osc.start(t);
-    osc.stop(t + 0.025);
+    osc.stop(t + 0.04);
   }
 
   // Geometry Helpers
+  function normalizeAngle(deg) {
+    return ((deg + 180) % 360 + 360) % 360 - 180;
+  }
+  function shortestAngleDelta(from, to) {
+    return normalizeAngle(to - from);
+  }
+
+  function getOrbitRadius(obj) {
+    if (obj.type === 'mirror') return Math.max(72, obj.len * 0.52);
+    if (obj.type === 'prism') return Math.max(92, obj.r + 26);
+    return 68;
+  }
+
+  function getObjCenter(obj) {
+    if (obj.type === 'blocker') {
+      return { x: (obj.a.x + obj.b.x) / 2, y: (obj.a.y + obj.b.y) / 2 };
+    }
+    return { x: obj.x, y: obj.y };
+  }
+
   function prismVertices(p) {
     const verts = [];
     for (let i = 0; i < 3; i++) {
@@ -946,7 +1020,6 @@
       }
     }
 
-    // Clip to outer stage margin
     let endX = ox + dx * 1200, endY = oy + dy * 1200;
     if (best) {
       endX = best.x;
@@ -995,7 +1068,6 @@
         ? BANDS.map(b => ({ id: b.id, n: b.n, intensity: ray.intensity * 0.9 }))
         : [{ id: ray.band, n: (BAND_MAP[ray.band] || { n: 1.54 }).n, intensity: ray.intensity * 0.95 }];
 
-      // Subtle Fresnel reflection off prism entry face
       if (entering && ray.depth < 2) {
         const rfx = dx + 2 * cosI * nx;
         const rfy = dy + 2 * cosI * ny;
@@ -1011,7 +1083,6 @@
         const eta = entering ? (1.0 / b.n) : (b.n / 1.0);
         const k = 1 - eta * eta * (1 - cosI * cosI);
         if (k < 0) {
-          // Total internal reflection
           const rfx = dx + 2 * cosI * nx;
           const rfy = dy + 2 * cosI * ny;
           traceRay({
@@ -1055,16 +1126,70 @@
     state.impactSparks = sparks;
   }
 
-  // Load Level or Cover Scene
+  // Smooth target setters for pure single-tap animation
+  function setObjectTargetAngle(obj, angleDeg) {
+    if (!obj || !obj.rotatable) return;
+    let snapped = Math.round(normalizeAngle(angleDeg) * 10) / 10;
+    if (obj.snapAngles) {
+      for (const s of obj.snapAngles) {
+        if (Math.abs(shortestAngleDelta(snapped, s)) <= 8.5) {
+          snapped = s;
+          break;
+        }
+      }
+    }
+    obj.targetAngle = snapped;
+    syncSelectedControls();
+  }
+
+  function setObjectTargetPos(obj, tx, ty) {
+    const nx = Math.max(58, Math.min(VW - 58, tx));
+    const ny = Math.max(162, Math.min(720, ty));
+    if (obj.type === 'blocker') {
+      obj.targetCx = nx;
+      obj.targetCy = ny;
+    } else {
+      obj.targetX = nx;
+      obj.targetY = ny;
+    }
+  }
+
+  // Non-overlapping smart slot picker for Sandbox spawning
+  function findFreeSpawnPoint() {
+    let best = SANDBOX_SLOTS[0];
+    let bestMinDist = -1;
+    for (const slot of SANDBOX_SLOTS) {
+      let minD = 9999;
+      for (const o of state.objects) {
+        const c = getObjCenter(o);
+        const d = Math.hypot(slot.x - c.x, slot.y - c.y);
+        if (d < minD) minD = d;
+      }
+      if (state.emitter) {
+        const de = Math.hypot(slot.x - state.emitter.x, slot.y - state.emitter.y);
+        if (de < minD) minD = de;
+      }
+      if (minD >= 104) return { ...slot };
+      if (minD > bestMinDist) {
+        bestMinDist = minD;
+        best = slot;
+      }
+    }
+    return { ...best };
+  }
+
+  // Load Cover or Level
   function loadCoverScene() {
     state.mode = 'cover';
     state.emitter = { x: 48, y: 492, angle: -13 };
     state.objects = [
-      { id: 'cp1', type: 'prism', name: '三棱镜', x: 242, y: 454, r: 86, angle: 6, movable: false, rotatable: false },
-      { id: 'cm1', type: 'mirror', name: '平面镜', x: 452, y: 638, len: 144, angle: 112, movable: false, rotatable: false },
+      { id: 'cp1', type: 'prism', name: '三棱镜', x: 242, y: 454, r: 86, angle: 6, rotatable: false },
+      { id: 'cm1', type: 'mirror', name: '平面镜', x: 452, y: 638, len: 144, angle: 112, rotatable: false },
     ];
     state.receivers = [];
     state.selectedId = null;
+    state.particles = [];
+    state.ripples = [];
     recomputeOptics();
   }
 
@@ -1077,6 +1202,11 @@
       ...o,
       a: o.a ? { ...o.a } : undefined,
       b: o.b ? { ...o.b } : undefined,
+      presets: o.presets ? [...o.presets] : undefined,
+      snapAngles: o.snapAngles ? [...o.snapAngles] : undefined,
+      targetAngle: o.angle,
+      targetX: o.x,
+      targetY: o.y,
     }));
     state.receivers = lvl.receivers.map(r => ({
       ...r,
@@ -1092,7 +1222,7 @@
     syncHUD();
   }
 
-  // DOM References
+  // DOM Elements
   const canvas = document.getElementById('optics-canvas');
   const ctx = canvas.getContext('2d');
   const coverScreen = document.getElementById('cover-screen');
@@ -1105,7 +1235,7 @@
   const controlPanel = document.getElementById('control-panel');
   const ctrlName = document.getElementById('ctrl-name');
   const ctrlAngle = document.getElementById('ctrl-angle');
-  const angleSlider = document.getElementById('angle-slider');
+  const presetRow = document.getElementById('preset-row');
   const lawShortName = document.getElementById('law-short-name');
   const lawShortFormula = document.getElementById('law-short-formula');
   const victoryBanner = document.getElementById('victory-banner');
@@ -1116,6 +1246,10 @@
   const sciTitle = document.getElementById('sci-title');
   const sciFormula = document.getElementById('sci-formula');
   const sciBody = document.getElementById('sci-body');
+
+  function getSelectedObj() {
+    return state.objects.find(o => o.id === state.selectedId) || null;
+  }
 
   function syncHUD() {
     const lvl = LEVELS[state.levelIdx];
@@ -1130,11 +1264,7 @@
 
     sandboxBar.classList.toggle('show', !!lvl.isSandbox);
     victoryBanner.classList.toggle('show', state.victoryShown);
-    if (lvl.id >= 2) {
-      btnNextLevel.textContent = '进入自由工坊 →';
-    } else {
-      btnNextLevel.textContent = '下一关 →';
-    }
+    btnNextLevel.textContent = lvl.id >= 2 ? '进入自由工坊 →' : '下一关 →';
     vicSub.textContent = lvl.vicSub;
 
     levelTabs.querySelectorAll('.lvl-tab').forEach(btn => {
@@ -1147,25 +1277,36 @@
     syncTelemetry();
   }
 
-  function getSelectedObj() {
-    return state.objects.find(o => o.id === state.selectedId) || null;
-  }
-
   function syncSelectedControls() {
     const obj = getSelectedObj();
     if (!obj || !obj.rotatable) {
-      controlPanel.style.opacity = '0.52';
-      ctrlName.textContent = obj ? `已选中：${obj.name}（可拖动）` : '轻触画布上的三棱镜或平面镜以调节';
+      controlPanel.style.opacity = '0.58';
+      ctrlName.textContent = obj ? `已选中：${obj.name}（轻点空位可移动）` : '轻点画布上的三棱镜或平面镜以调角';
       ctrlAngle.textContent = '—';
-      angleSlider.disabled = true;
+      presetRow.innerHTML = '';
       return;
     }
     controlPanel.style.opacity = '1';
-    angleSlider.disabled = false;
-    let normAng = ((obj.angle + 180) % 360 + 360) % 360 - 180;
+    const displayAng = obj.targetAngle !== undefined ? obj.targetAngle : obj.angle;
     ctrlName.textContent = `已选中：${obj.name}`;
-    ctrlAngle.textContent = `θ = ${normAng.toFixed(1)}°`;
-    angleSlider.value = String(normAng);
+    ctrlAngle.textContent = `θ = ${normalizeAngle(displayAng).toFixed(1)}°`;
+
+    const presets = obj.presets || [-30, 0, 15, 45, 90];
+    presetRow.innerHTML = '';
+    for (const val of presets) {
+      const btn = document.createElement('button');
+      btn.className = 'preset-btn';
+      const active = Math.abs(shortestAngleDelta(displayAng, val)) < 1.2;
+      if (active) btn.classList.add('active');
+      btn.textContent = `${val}°`;
+      btn.addEventListener('click', () => {
+        ensureAudio();
+        playTapClick(880);
+        setObjectTargetAngle(obj, val);
+        spawnTapRipple(obj.x, obj.y, '#f0c97a', getOrbitRadius(obj));
+      });
+      presetRow.appendChild(btn);
+    }
   }
 
   function syncTelemetry() {
@@ -1180,11 +1321,11 @@
     }
   }
 
-  // Particle Spawner
-  function spawnBurst(x, y, hex, count = 20) {
+  // Visual Effects
+  function spawnBurst(x, y, hex, count = 22) {
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + (i % 3) * 0.14;
-      const spd = 45 + (i % 5) * 26;
+      const spd = 46 + (i % 5) * 26;
       state.particles.push({
         x, y,
         vx: Math.cos(a) * spd,
@@ -1195,20 +1336,65 @@
         color: hex,
       });
     }
-    state.ripples.push({ x, y, r: 16, maxR: 92, life: 1.0, color: hex });
+    state.ripples.push({ x, y, r: 16, maxR: 96, life: 1.0, color: hex });
   }
 
-  // Step Simulation
+  function spawnTapRipple(x, y, color = '#f6d88b', maxR = 46) {
+    state.ripples.push({ x, y, r: 8, maxR, life: 0.85, color });
+  }
+
+  // Simulation Step
   function stepSim(dt) {
     state.time += dt;
 
     if (state.mode === 'cover') {
-      // Gentle living showcase sweep on cover
       const cp = state.objects[0];
       if (cp) cp.angle = 6 + Math.sin(state.time * 0.85) * 4.5;
       recomputeOptics();
     } else {
-      // Check receiver illumination
+      // Smoothly interpolate single-tap angle & sandbox move targets
+      let moved = false;
+      const ease = 1 - Math.exp(-dt * 11.5);
+      for (const obj of state.objects) {
+        if (obj.rotatable && obj.targetAngle !== undefined) {
+          const diff = shortestAngleDelta(obj.angle, obj.targetAngle);
+          if (Math.abs(diff) > 0.04) {
+            obj.angle = normalizeAngle(obj.angle + diff * ease);
+            moved = true;
+          } else if (obj.angle !== obj.targetAngle) {
+            obj.angle = obj.targetAngle;
+            moved = true;
+          }
+        }
+        if (obj.type !== 'blocker' && obj.targetX !== undefined) {
+          const dx = obj.targetX - obj.x, dy = obj.targetY - obj.y;
+          if (Math.hypot(dx, dy) > 0.3) {
+            obj.x += dx * ease;
+            obj.y += dy * ease;
+            moved = true;
+          } else {
+            obj.x = obj.targetX;
+            obj.y = obj.targetY;
+          }
+        } else if (obj.type === 'blocker' && obj.targetCx !== undefined) {
+          const cx = (obj.a.x + obj.b.x) / 2, cy = (obj.a.y + obj.b.y) / 2;
+          const dx = obj.targetCx - cx, dy = obj.targetCy - cy;
+          if (Math.hypot(dx, dy) > 0.3) {
+            obj.a.x += dx * ease; obj.a.y += dy * ease;
+            obj.b.x += dx * ease; obj.b.y += dy * ease;
+            moved = true;
+          }
+        }
+      }
+      if (moved) {
+        recomputeOptics();
+        const sel = getSelectedObj();
+        if (sel && sel.rotatable) {
+          ctrlAngle.textContent = `θ = ${normalizeAngle(sel.angle).toFixed(1)}°`;
+        }
+      }
+
+      // Receiver resonance check
       let allLocked = state.receivers.length > 0;
       for (const rec of state.receivers) {
         const style = RECEIVER_STYLES[rec.band];
@@ -1225,7 +1411,7 @@
         const prevLocked = rec.locked;
         rec.hit = isHit;
         if (isHit) {
-          rec.charge = Math.min(1, rec.charge + dt * 1.45);
+          rec.charge = Math.min(1, rec.charge + dt * 1.55);
           if (rec.charge >= 0.98 && !prevLocked) {
             rec.locked = true;
             spawnBurst(rec.x, rec.y, style.color, 24);
@@ -1249,7 +1435,6 @@
       }
     }
 
-    // Update ambient dust
     for (const d of state.dust) {
       d.x += d.vx * dt;
       d.y += d.vy * dt;
@@ -1258,7 +1443,6 @@
       if (d.x > VW + 10) d.x = -10;
     }
 
-    // Update burst particles
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
       p.x += p.vx * dt;
@@ -1269,11 +1453,10 @@
       if (p.life <= 0) state.particles.splice(i, 1);
     }
 
-    // Update harmonic ripples
     for (let i = state.ripples.length - 1; i >= 0; i--) {
       const rp = state.ripples[i];
-      rp.life -= dt * 0.95;
-      rp.r = 18 + (1 - rp.life) * (rp.maxR - 18);
+      rp.life -= dt * 1.15;
+      rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 6.5);
       if (rp.life <= 0) state.ripples.splice(i, 1);
     }
   }
@@ -1305,7 +1488,6 @@
   }
 
   function drawBackground(ctx) {
-    // Deep velvet indigo-obsidian bench
     const bg = ctx.createRadialGradient(VW * 0.5, VH * 0.42, 20, VW * 0.5, VH * 0.48, VH * 0.72);
     bg.addColorStop(0, '#101a34');
     bg.addColorStop(0.55, '#070c1a');
@@ -1313,30 +1495,25 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, VW, VH);
 
-    // Subtle scientific optical bench grid
     ctx.save();
     ctx.strokeStyle = 'rgba(140, 178, 255, 0.048)';
     ctx.lineWidth = 1;
     const step = 36;
     ctx.beginPath();
     for (let x = step; x < VW; x += step) {
-      ctx.moveTo(x + 0.5, 0);
-      ctx.lineTo(x + 0.5, VH);
+      ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, VH);
     }
     for (let y = step; y < VH; y += step) {
-      ctx.moveTo(0, y + 0.5);
-      ctx.lineTo(VW, y + 0.5);
+      ctx.moveTo(0, y + 0.5); ctx.lineTo(VW, y + 0.5);
     }
     ctx.stroke();
 
-    // Precision crosshair ticks & concentric optical compass rings
     ctx.strokeStyle = 'rgba(240, 201, 122, 0.055)';
     ctx.beginPath();
     ctx.arc(VW * 0.5, VH * 0.46, 155, 0, Math.PI * 2);
     ctx.arc(VW * 0.5, VH * 0.46, 255, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Fine millimeter ruler marks along left/right bench rails
     ctx.strokeStyle = 'rgba(165, 200, 255, 0.14)';
     ctx.beginPath();
     for (let y = 140; y <= 760; y += 18) {
@@ -1351,7 +1528,6 @@
   function drawDust(ctx) {
     ctx.save();
     for (const d of state.dust) {
-      // Brighten dust particles caught near a light beam!
       let boost = 0;
       let tint = 'rgba(186, 214, 255, ';
       for (const seg of state.segments) {
@@ -1390,34 +1566,27 @@
       const isWhite = seg.band === 'white';
       const wScale = seg.inside ? 0.85 : (isWhite ? 1.15 : 0.92);
 
-      // Pass 1: Wide chromatic halo bloom
       ctx.globalAlpha = 0.65 * inten;
       ctx.strokeStyle = vis.outer;
       ctx.lineWidth = 22 * wScale;
       ctx.beginPath();
-      ctx.moveTo(seg.x1, seg.y1);
-      ctx.lineTo(seg.x2, seg.y2);
+      ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2);
       ctx.stroke();
 
-      // Pass 2: Vibrant spectral body
       ctx.globalAlpha = 0.85 * inten;
       ctx.strokeStyle = vis.mid;
       ctx.lineWidth = 7.2 * wScale;
       ctx.beginPath();
-      ctx.moveTo(seg.x1, seg.y1);
-      ctx.lineTo(seg.x2, seg.y2);
+      ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2);
       ctx.stroke();
 
-      // Pass 3: Luminous core filament
       ctx.globalAlpha = 0.95 * inten;
       ctx.strokeStyle = vis.core;
       ctx.lineWidth = 2.1 * wScale;
       ctx.beginPath();
-      ctx.moveTo(seg.x1, seg.y1);
-      ctx.lineTo(seg.x2, seg.y2);
+      ctx.moveTo(seg.x1, seg.y1); ctx.lineTo(seg.x2, seg.y2);
       ctx.stroke();
 
-      // Flowing photon pulses along ray
       const len = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
       if (len > 36 && inten > 0.35 && !seg.inside) {
         const ux = (seg.x2 - seg.x1) / len;
@@ -1426,17 +1595,14 @@
         const offset = (state.time * 135) % spacing;
         ctx.fillStyle = vis.core;
         for (let d = offset; d < len - 8; d += spacing) {
-          const px = seg.x1 + ux * d;
-          const py = seg.y1 + uy * d;
           ctx.globalAlpha = 0.55 * inten;
           ctx.beginPath();
-          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.arc(seg.x1 + ux * d, seg.y1 + uy * d, 2.2, 0, Math.PI * 2);
           ctx.fill();
         }
       }
     }
 
-    // Impact flares where beams reflect or enter glass
     for (const sp of state.impactSparks) {
       const vis = getBandVisual(sp.band);
       const rad = sp.kind === 'absorb' ? 8 : 15;
@@ -1450,7 +1616,6 @@
       ctx.arc(sp.x, sp.y, rad, 0, Math.PI * 2);
       ctx.fill();
     }
-
     ctx.restore();
   }
 
@@ -1460,7 +1625,6 @@
     ctx.translate(em.x, em.y);
     ctx.rotate(em.angle * DEG);
 
-    // Outer ambient glow
     const halo = ctx.createRadialGradient(14, 0, 2, 14, 0, 36);
     halo.addColorStop(0, 'rgba(255, 244, 210, 0.55)');
     halo.addColorStop(1, 'rgba(255, 244, 210, 0)');
@@ -1469,7 +1633,6 @@
     ctx.arc(14, 0, 36, 0, Math.PI * 2);
     ctx.fill();
 
-    // Brushed brass & obsidian body
     ctx.fillStyle = '#182238';
     ctx.strokeStyle = '#e8c47a';
     ctx.lineWidth = 2;
@@ -1478,20 +1641,65 @@
     ctx.fill();
     ctx.stroke();
 
-    // Collimator nozzle
     ctx.fillStyle = '#d9b468';
     ctx.beginPath();
     ctx.roundRect(10, -8, 11, 16, 3);
     ctx.fill();
 
-    // Core incandescent filament indicator
     ctx.fillStyle = '#fff9e6';
     ctx.shadowColor = '#fde68a';
     ctx.shadowBlur = 12;
     ctx.beginPath();
     ctx.arc(-5, 0, 6.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
+  }
 
+  function drawTapCompass(ctx, cx, cy, radius, currentAngleRad) {
+    ctx.save();
+    // Soft luminous ring band indicating single-tap rotation zone
+    ctx.strokeStyle = 'rgba(240, 201, 122, 0.14)';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(240, 201, 122, 0.52)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 12 crisp clickable degree nodes around compass
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6;
+      const major = (i % 3 === 0);
+      ctx.fillStyle = major ? 'rgba(246, 216, 139, 0.78)' : 'rgba(186, 214, 255, 0.42)';
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, major ? 3.2 : 2.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Active pointer beacon on ring (large, unmistakable!)
+    const hx = cx + Math.cos(currentAngleRad) * radius;
+    const hy = cy + Math.sin(currentAngleRad) * radius;
+    ctx.fillStyle = '#0c1428';
+    ctx.strokeStyle = '#f6d88b';
+    ctx.lineWidth = 2.8;
+    ctx.shadowColor = 'rgba(246, 216, 139, 0.90)';
+    ctx.shadowBlur = 15;
+    ctx.beginPath();
+    ctx.arc(hx, hy, 12.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff5d6';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
@@ -1506,39 +1714,31 @@
         ctx.strokeStyle = '#0c1222';
         ctx.lineWidth = 14;
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = selected ? '#f0c97a' : 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = selected ? 2.6 : 2;
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
         ctx.stroke();
 
-        // Copper end caps
         for (const pt of [a, b]) {
-          ctx.fillStyle = '#94624c';
+          ctx.fillStyle = selected ? '#f0c97a' : '#94624c';
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       } else if (obj.type === 'mirror') {
-        const [a, b] = mirrorEndpoints(obj);
         const rad = obj.angle * DEG;
         ctx.save();
-
-        // Selection orbit dial & rotation handle
         if (selected) {
-          drawOrbitHandle(ctx, obj.x, obj.y, obj.len * 0.48, rad - Math.PI / 2);
+          drawTapCompass(ctx, obj.x, obj.y, getOrbitRadius(obj), rad - Math.PI / 2);
         }
-
         ctx.translate(obj.x, obj.y);
         ctx.rotate(rad);
 
-        // Backing brass plate
         ctx.fillStyle = '#8b6a35';
         ctx.strokeStyle = selected ? '#f6d88b' : 'rgba(240, 201, 122, 0.65)';
         ctx.lineWidth = 1.6;
@@ -1547,7 +1747,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Silver-cyan optical mirror face
         const mg = ctx.createLinearGradient(-obj.len / 2, 0, obj.len / 2, 0);
         mg.addColorStop(0, '#7dd3fc');
         mg.addColorStop(0.5, '#f8fdff');
@@ -1559,25 +1758,22 @@
         ctx.roundRect(-obj.len / 2 + 3, -2.6, obj.len - 6, 5.2, 2.5);
         ctx.fill();
 
-        // Center pivot jewel
         ctx.shadowBlur = 0;
         ctx.fillStyle = '#0f172a';
         ctx.strokeStyle = '#f0c97a';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(0, 0, 7, 0, Math.PI * 2);
+        ctx.arc(0, 0, 7.5, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
       } else if (obj.type === 'prism') {
         const verts = prismVertices(obj);
         ctx.save();
-
         if (selected) {
-          drawOrbitHandle(ctx, obj.x, obj.y, obj.r + 22, obj.angle * DEG - Math.PI / 2);
+          drawTapCompass(ctx, obj.x, obj.y, getOrbitRadius(obj), obj.angle * DEG - Math.PI / 2);
         }
 
-        // Translucent crystal glass fill
         const pg = ctx.createLinearGradient(verts[0].x, verts[0].y, verts[1].x, verts[2].y);
         pg.addColorStop(0, 'rgba(195, 232, 255, 0.24)');
         pg.addColorStop(0.45, 'rgba(125, 195, 255, 0.11)');
@@ -1591,7 +1787,6 @@
         ctx.fillStyle = pg;
         ctx.fill();
 
-        // Inner bevel triangle
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1603,7 +1798,6 @@
         ctx.closePath();
         ctx.stroke();
 
-        // Outer crystalline edge highlight
         ctx.strokeStyle = selected ? '#d8f3ff' : 'rgba(186, 230, 253, 0.72)';
         ctx.lineWidth = selected ? 2.4 : 1.8;
         ctx.shadowColor = 'rgba(125, 211, 252, 0.6)';
@@ -1615,7 +1809,6 @@
         ctx.closePath();
         ctx.stroke();
 
-        // Specular corner glints
         ctx.shadowBlur = 0;
         for (const v of verts) {
           ctx.fillStyle = '#e0f7ff';
@@ -1624,8 +1817,7 @@
           ctx.fill();
         }
 
-        // Subtle refractive index watermark inside prism
-        ctx.fillStyle = 'rgba(215, 236, 255, 0.42)';
+        ctx.fillStyle = 'rgba(215, 236, 255, 0.44)';
         ctx.font = '500 10px "SF Mono", "Menlo", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -1635,47 +1827,6 @@
     }
   }
 
-  function drawOrbitHandle(ctx, cx, cy, radius, handleAngle) {
-    ctx.save();
-    ctx.strokeStyle = 'rgba(240, 201, 122, 0.42)';
-    ctx.lineWidth = 1.4;
-    ctx.setLineDash([5, 5]);
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Degree tick dots every 30°
-    ctx.fillStyle = 'rgba(240, 201, 122, 0.45)';
-    for (let i = 0; i < 12; i++) {
-      const a = (i * Math.PI) / 6;
-      ctx.beginPath();
-      ctx.arc(cx + Math.cos(a) * radius, cy + Math.sin(a) * radius, 1.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Draggable glowing brass knob
-    const hx = cx + Math.cos(handleAngle) * radius;
-    const hy = cy + Math.sin(handleAngle) * radius;
-    ctx.fillStyle = '#0c1428';
-    ctx.strokeStyle = '#f6d88b';
-    ctx.lineWidth = 2.4;
-    ctx.shadowColor = 'rgba(246, 216, 139, 0.85)';
-    ctx.shadowBlur = 12;
-    ctx.beginPath();
-    ctx.arc(hx, hy, 10, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Inner rotation glyph dot
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = '#f6d88b';
-    ctx.beginPath();
-    ctx.arc(hx, hy, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
   function drawReceivers(ctx) {
     for (const rec of state.receivers) {
       const st = RECEIVER_STYLES[rec.band];
@@ -1683,7 +1834,6 @@
       ctx.save();
       ctx.translate(rec.x, rec.y);
 
-      // Ambient resonance aura
       const auraR = rec.r * (1.7 + rec.charge * 1.1) * pulse;
       const g = ctx.createRadialGradient(0, 0, 2, 0, 0, auraR);
       g.addColorStop(0, rec.charge > 0.2 ? st.color : 'rgba(180,200,240,0.22)');
@@ -1694,14 +1844,12 @@
       ctx.arc(0, 0, auraR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Base ring
       ctx.strokeStyle = 'rgba(200, 220, 255, 0.24)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.arc(0, 0, rec.r, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Charge progress arc
       if (rec.charge > 0.01) {
         ctx.strokeStyle = st.color;
         ctx.lineWidth = 3.5;
@@ -1713,7 +1861,6 @@
         ctx.shadowBlur = 0;
       }
 
-      // Octagonal gemstone core
       const cr = 13 + rec.charge * 2.5;
       ctx.beginPath();
       for (let i = 0; i < 6; i++) {
@@ -1728,7 +1875,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Center sparkle when locked
       if (rec.charge > 0.6) {
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
@@ -1736,15 +1882,14 @@
         ctx.fill();
       }
 
-      // Wavelength label (top or bottom with clean pill contrast)
       const labelY = rec.labelPos === 'top' ? -(rec.r + 13) : (rec.r + 17);
       ctx.font = '600 10.5px "PingFang SC", "SF Mono", sans-serif';
       const tw = ctx.measureText(st.label).width;
-      ctx.fillStyle = 'rgba(6, 10, 22, 0.72)';
+      ctx.fillStyle = 'rgba(6, 10, 22, 0.74)';
       ctx.beginPath();
       ctx.roundRect(-tw / 2 - 6, labelY - 10, tw + 12, 16, 6);
       ctx.fill();
-      ctx.fillStyle = rec.charge > 0.5 ? '#ffffff' : 'rgba(218, 232, 255, 0.85)';
+      ctx.fillStyle = rec.charge > 0.5 ? '#ffffff' : 'rgba(218, 232, 255, 0.88)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(st.label, 0, labelY - 2);
@@ -1772,21 +1917,20 @@
     }
     ctx.restore();
 
-    // Optional demo touch indicator (only active during scripted video capture)
     if (state.demoCursor && state.demoCursor.alpha > 0.01) {
       const c = state.demoCursor;
       ctx.save();
       ctx.globalAlpha = c.alpha;
-      const ringR = c.pressed ? 24 : 18;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+      const ringR = c.pressed ? 24 : 17;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(c.x, c.y, ringR, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = c.pressed ? 'rgba(246, 216, 139, 0.42)' : 'rgba(255, 255, 255, 0.22)';
+      ctx.fillStyle = c.pressed ? 'rgba(246, 216, 139, 0.48)' : 'rgba(255, 255, 255, 0.22)';
       ctx.beginPath();
-      ctx.arc(c.x, c.y, c.pressed ? 14 : 11, 0, Math.PI * 2);
+      ctx.arc(c.x, c.y, c.pressed ? 14 : 10, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = '#ffffff';
@@ -1811,9 +1955,7 @@
     ctx.restore();
   }
 
-  // Pointer Interaction (Touch + Mouse)
-  let dragState = null;
-
+  // PURE SINGLE-TAP INTERACTION (Zero drag, zero long-press, zero rapid-tap!)
   function clientToVirtual(e) {
     const rect = canvas.getBoundingClientRect();
     return {
@@ -1822,93 +1964,64 @@
     };
   }
 
-  function getHandlePos(obj) {
-    if (obj.type === 'mirror') {
-      const r = obj.len * 0.48;
-      const a = obj.angle * DEG - Math.PI / 2;
-      return { x: obj.x + Math.cos(a) * r, y: obj.y + Math.sin(a) * r };
-    }
-    if (obj.type === 'prism') {
-      const r = obj.r + 22;
-      const a = obj.angle * DEG - Math.PI / 2;
-      return { x: obj.x + Math.cos(a) * r, y: obj.y + Math.sin(a) * r };
-    }
-    return null;
-  }
-
-  canvas.addEventListener('pointerdown', (e) => {
+  canvas.addEventListener('click', (e) => {
     if (state.mode !== 'play') return;
     ensureAudio();
     const pt = clientToVirtual(e);
-    canvas.setPointerCapture(e.pointerId);
+    const lvl = LEVELS[state.levelIdx];
 
-    // 1. Check selected object's rotation knob first
-    const sel = getSelectedObj();
-    if (sel && sel.rotatable) {
-      const hp = getHandlePos(sel);
-      if (hp && Math.hypot(pt.x - hp.x, pt.y - hp.y) <= 24) {
-        dragState = { mode: 'rotate', obj: sel };
-        return;
-      }
-    }
-
-    // 2. Hit test movable objects
+    // 1. Check if tapping another selectable element body to switch selection
     for (let i = state.objects.length - 1; i >= 0; i--) {
       const obj = state.objects[i];
-      if (!obj.movable) continue;
+      const selectable = obj.rotatable || lvl.isSandbox;
+      if (!selectable || obj.id === state.selectedId) continue;
       let hit = false;
       if (obj.type === 'mirror') {
         const [a, b] = mirrorEndpoints(obj);
-        hit = pointSegDist(pt.x, pt.y, a.x, a.y, b.x, b.y) <= 22;
+        hit = pointSegDist(pt.x, pt.y, a.x, a.y, b.x, b.y) <= 24;
       } else if (obj.type === 'prism') {
         const v = prismVertices(obj);
         hit = pointInTriangle(pt.x, pt.y, v[0], v[1], v[2]) || Math.hypot(pt.x - obj.x, pt.y - obj.y) <= obj.r * 0.72;
       } else if (obj.type === 'blocker') {
-        hit = pointSegDist(pt.x, pt.y, obj.a.x, obj.a.y, obj.b.x, obj.b.y) <= 18;
+        hit = pointSegDist(pt.x, pt.y, obj.a.x, obj.a.y, obj.b.x, obj.b.y) <= 22;
       }
       if (hit) {
         state.selectedId = obj.id;
+        playTapClick(1080);
+        const c = getObjCenter(obj);
+        spawnTapRipple(c.x, c.y, '#7dd3fc', 56);
         syncSelectedControls();
-        if (obj.type === 'blocker') {
-          const cx = (obj.a.x + obj.b.x) / 2, cy = (obj.a.y + obj.b.y) / 2;
-          dragState = { mode: 'move-blocker', obj, ox: pt.x - cx, oy: pt.y - cy };
-        } else {
-          dragState = { mode: 'move', obj, ox: pt.x - obj.x, oy: pt.y - obj.y };
-        }
         return;
       }
     }
-  });
 
-  canvas.addEventListener('pointermove', (e) => {
-    if (!dragState) return;
-    const pt = clientToVirtual(e);
-    const obj = dragState.obj;
+    // 2. Single-tap on selected element's compass ring -> rotate smoothly directly to tapped direction!
+    const sel = getSelectedObj();
+    if (sel && sel.rotatable) {
+      const dist = Math.hypot(pt.x - sel.x, pt.y - sel.y);
+      const orbitR = getOrbitRadius(sel);
+      const inCompassZone = (!lvl.isSandbox)
+        ? (dist >= 22 && dist <= orbitR + 120)
+        : (dist >= 22 && dist <= orbitR + 42);
 
-    if (dragState.mode === 'rotate') {
-      const a = Math.atan2(pt.y - obj.y, pt.x - obj.x) + Math.PI / 2;
-      obj.angle = Math.round((a / DEG) * 2) / 2;
-      playTick();
-      recomputeOptics();
-      syncSelectedControls();
-    } else if (dragState.mode === 'move') {
-      obj.x = Math.max(46, Math.min(VW - 46, pt.x - dragState.ox));
-      obj.y = Math.max(145, Math.min(735, pt.y - dragState.oy));
-      recomputeOptics();
-    } else if (dragState.mode === 'move-blocker') {
-      const dx = (obj.b.x - obj.a.x) / 2, dy = (obj.b.y - obj.a.y) / 2;
-      const nx = Math.max(80, Math.min(VW - 80, pt.x - dragState.ox));
-      const ny = Math.max(155, Math.min(725, pt.y - dragState.oy));
-      obj.a = { x: nx - dx, y: ny - dy };
-      obj.b = { x: nx + dx, y: ny + dy };
-      recomputeOptics();
+      if (inCompassZone) {
+        const targetDeg = (Math.atan2(pt.y - sel.y, pt.x - sel.x) + Math.PI / 2) / DEG;
+        playTapClick(860);
+        setObjectTargetAngle(sel, targetDeg);
+        spawnTapRipple(pt.x, pt.y, '#f6d88b', 42);
+        return;
+      }
+    }
+
+    // 3. In Free Optics Lab, single-tap empty bench space smoothly relocates the selected element!
+    if (lvl.isSandbox && sel && pt.y >= 150 && pt.y <= 730) {
+      playTapClick(720);
+      setObjectTargetPos(sel, pt.x, pt.y);
+      spawnTapRipple(pt.x, pt.y, '#67e8f9', 54);
     }
   });
 
-  canvas.addEventListener('pointerup', () => { dragState = null; });
-  canvas.addEventListener('pointercancel', () => { dragState = null; });
-
-  // UI Event Bindings
+  // UI Event Bindings (all single-tap)
   document.getElementById('btn-start').addEventListener('click', () => {
     ensureAudio();
     playChime(659.25, 0.45, 0.07);
@@ -1935,29 +2048,8 @@
     e.currentTarget.style.opacity = state.audioEnabled ? '1' : '0.5';
   });
 
-  angleSlider.addEventListener('input', () => {
-    const obj = getSelectedObj();
-    if (!obj || !obj.rotatable) return;
-    obj.angle = parseFloat(angleSlider.value);
-    playTick();
-    recomputeOptics();
-    syncSelectedControls();
-  });
-
-  function nudgeAngle(delta) {
-    const obj = getSelectedObj();
-    if (!obj || !obj.rotatable) return;
-    obj.angle = Math.round((obj.angle + delta) * 2) / 2;
-    playTick();
-    recomputeOptics();
-    syncSelectedControls();
-  }
-  document.getElementById('btn-minus').addEventListener('click', () => nudgeAngle(-1));
-  document.getElementById('btn-plus').addEventListener('click', () => nudgeAngle(1));
-
   btnNextLevel.addEventListener('click', () => {
-    const next = Math.min(LEVELS.length - 1, state.levelIdx + 1);
-    loadLevel(next);
+    loadLevel(Math.min(LEVELS.length - 1, state.levelIdx + 1));
   });
 
   document.getElementById('law-pill').addEventListener('click', () => {
@@ -1970,40 +2062,76 @@
     if (e.target === scienceModal) scienceModal.classList.remove('open');
   });
 
-  // Sandbox add/remove buttons
+  // Sandbox Add / Remove with guaranteed non-overlapping placement
   document.getElementById('add-prism').addEventListener('click', () => {
+    ensureAudio();
+    playTapClick(940);
     const id = 'sp' + (state.nextObjUid++);
-    state.objects.push({ id, type: 'prism', name: '冕牌玻璃三棱镜', x: 270, y: 455, r: 62, angle: 12, movable: true, rotatable: true });
+    const pos = findFreeSpawnPoint();
+    state.objects.push({
+      id, type: 'prism', name: '冕牌玻璃三棱镜',
+      x: pos.x, y: pos.y, targetX: pos.x, targetY: pos.y,
+      r: 60, angle: 12, targetAngle: 12,
+      rotatable: true, presets: [-24, -6, 12, 36, 60]
+    });
     state.selectedId = id;
+    spawnTapRipple(pos.x, pos.y, '#7dd3fc', 64);
     recomputeOptics();
     syncHUD();
   });
+
   document.getElementById('add-mirror').addEventListener('click', () => {
+    ensureAudio();
+    playTapClick(940);
     const id = 'sm' + (state.nextObjUid++);
-    state.objects.push({ id, type: 'mirror', name: '黄铜平面镜', x: 270, y: 470, len: 120, angle: 35, movable: true, rotatable: true });
+    const pos = findFreeSpawnPoint();
+    state.objects.push({
+      id, type: 'mirror', name: '黄铜平面镜',
+      x: pos.x, y: pos.y, targetX: pos.x, targetY: pos.y,
+      len: 118, angle: 35, targetAngle: 35,
+      rotatable: true, presets: [-45, 0, 35, 75, 115]
+    });
     state.selectedId = id;
+    spawnTapRipple(pos.x, pos.y, '#f0c97a', 64);
     recomputeOptics();
     syncHUD();
   });
+
   document.getElementById('add-blocker').addEventListener('click', () => {
+    ensureAudio();
+    playTapClick(760);
     const id = 'sb' + (state.nextObjUid++);
-    state.objects.push({ id, type: 'blocker', name: '吸收光阑', a: { x: 210, y: 500 }, b: { x: 330, y: 500 }, movable: true, rotatable: false });
+    const pos = findFreeSpawnPoint();
+    state.objects.push({
+      id, type: 'blocker', name: '吸收光阑',
+      a: { x: pos.x - 56, y: pos.y }, b: { x: pos.x + 56, y: pos.y },
+      targetCx: pos.x, targetCy: pos.y,
+      rotatable: false
+    });
     state.selectedId = id;
+    spawnTapRipple(pos.x, pos.y, '#fda4af', 54);
     recomputeOptics();
     syncHUD();
   });
+
   document.getElementById('del-selected').addEventListener('click', () => {
     if (!state.selectedId) return;
+    ensureAudio();
+    playTapClick(520);
     state.objects = state.objects.filter(o => o.id !== state.selectedId);
     state.selectedId = state.objects[0] ? state.objects[0].id : null;
     recomputeOptics();
     syncHUD();
   });
 
-  // Deterministic Demo Hook for high-precision preview capture
+  // Deterministic Demo Hook for high-precision pure-tap preview capture
   window.__demo = {
     lockClock() { state.demoLockedClock = true; },
     showCover(t = 0) {
+      coverScreen.style.transition = 'none';
+      hud.style.transition = 'none';
+      victoryBanner.style.transition = 'none';
+      scienceModal.style.transition = 'none';
       coverScreen.classList.remove('hidden');
       hud.classList.remove('visible');
       victoryBanner.classList.remove('show');
@@ -2027,11 +2155,19 @@
       loadLevel(idx);
       render();
     },
-    setObject(id, props) {
+    tapTargetAngle(id, deg, rippleX, rippleY) {
       const obj = state.objects.find(o => o.id === id);
       if (!obj) return;
-      Object.assign(obj, props);
       state.selectedId = id;
+      setObjectTargetAngle(obj, deg);
+      if (rippleX !== undefined) spawnTapRipple(rippleX, rippleY, '#f6d88b', 50);
+    },
+    snapObject(id, deg) {
+      const obj = state.objects.find(o => o.id === id);
+      if (!obj) return;
+      state.selectedId = id;
+      obj.angle = deg;
+      obj.targetAngle = deg;
       recomputeOptics();
       syncSelectedControls();
     },
@@ -2045,17 +2181,12 @@
       stepSim(dt);
       render();
     },
-    getObjectHandle(id) {
-      const obj = state.objects.find(o => o.id === id);
-      return obj ? getHandlePos(obj) : null;
-    },
     renderNow() {
       recomputeOptics();
       render();
     }
   };
 
-  // Main Animation Loop
   loadCoverScene();
   let lastTs = performance.now();
   function loop(ts) {
